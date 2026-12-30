@@ -104,7 +104,7 @@
     if (desc?.set) desc.set.call(el, value);
     else el.value = value;
 
-    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("Scan or Input", { bubbles: true }));
     el.dispatchEvent(new Event("change", { bubbles: true }));
   }
 
