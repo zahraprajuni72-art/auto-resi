@@ -129,7 +129,7 @@
       console.log(`🚚 ${i+1}/${resiList.length} → ${resi}`);
 
       // 1. Input resi
-      const input = await waitForSelector('input[placeholder="Input"]', 3000);
+      const input = await waitForSelector('input[placeholder="Scan or Input"]', 3000);
       if (!input) { console.error("❌ Input resi tidak ditemukan"); break; }
       input.focus();
       setNativeValue(input, resi);
