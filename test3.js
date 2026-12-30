@@ -27,6 +27,9 @@
       .map(x => x.trim())
       .filter(Boolean);
 
+    let success = 0;
+    let skipped = 0;
+
     console.log(`🚀 EHA Resolve | ${resis.length} resi | Delay ${delay}ms`);
 
     for (let i = 0; i < resis.length; i++) {
@@ -56,12 +59,14 @@
 
       await sleep(1200);
 
-      // Klik Offline Resolve
+      // Cek Offline Resolve
       const offlineBtn = findButton("Offline Resolve");
 
       if (!offlineBtn) {
-        console.error("❌ Tombol Offline Resolve tidak ditemukan!");
-        break;
+        console.warn(`⏭️ Skip: ${resi} | Offline Resolve tidak ditemukan`);
+        skipped++;
+        await sleep(delay);
+        continue;
       }
 
       offlineBtn.click();
@@ -71,18 +76,24 @@
       const confirmBtn = findButton("Konfirmasi");
 
       if (!confirmBtn) {
-        console.error("❌ Tombol Konfirmasi tidak ditemukan!");
-        break;
+        console.warn(`⏭️ Skip: ${resi} | Konfirmasi tidak ditemukan`);
+        skipped++;
+        await sleep(delay);
+        continue;
       }
 
       confirmBtn.click();
 
+      success++;
       console.log(`✅ Selesai: ${resi}`);
 
       await sleep(delay);
     }
 
     console.log("🎉 Proses selesai!");
+    console.log(`✅ Berhasil: ${success}`);
+    console.log(`⏭️ Skip: ${skipped}`);
+    console.log(`📦 Total: ${resis.length}`);
   }
 
   window.runEhaResolve = runEhaResolve;
